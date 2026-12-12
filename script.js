@@ -144,7 +144,10 @@ const translations = {
   }
 };
 
+
+// ==========================================
 // ELEMENTS
+// ==========================================
 
 const languageSelect = document.getElementById("language");
 const bookingInput = document.getElementById("bookingDate");
@@ -174,7 +177,10 @@ const bookingRow = document.getElementById("bookingRow");
 
 let currentResult = null;
 
+
+// ==========================================
 // DATE HELPERS
+// ==========================================
 
 function parseDate(value) {
   if (!value) return null;
@@ -198,6 +204,7 @@ function parseDate(value) {
   return date;
 }
 
+
 function todayDate() {
   const now = new Date();
 
@@ -208,11 +215,13 @@ function todayDate() {
   );
 }
 
+
 function addDays(date, days) {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
   return result;
 }
+
 
 function differenceInDays(first, second) {
   const one = Date.UTC(
@@ -230,24 +239,86 @@ function differenceInDays(first, second) {
   return Math.round((two - one) / 86400000);
 }
 
+
+// ==========================================
+// ASSAMESE DATE FORMATTING
+// ==========================================
+
+function toAssameseDigits(value) {
+  return String(value).replace(/[0-9]/g, digit =>
+    "০১২৩৪৫৬৭৮৯"[Number(digit)]
+  );
+}
+
+
 function formatDate(date) {
   const lang = languageSelect.value;
 
-  return new Intl.DateTimeFormat(
-    lang === "as" ? "as-IN" : lang === "hi" ? "hi-IN" : "en-IN",
-    {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    }
-  ).format(date);
+  if (lang === "as") {
+    const assameseMonths = [
+      "জানুৱাৰী",
+      "ফেব্ৰুৱাৰী",
+      "মাৰ্চ",
+      "এপ্ৰিল",
+      "মে",
+      "জুন",
+      "জুলাই",
+      "আগষ্ট",
+      "ছেপ্টেম্বৰ",
+      "অক্টোবৰ",
+      "নৱেম্বৰ",
+      "ডিচেম্বৰ"
+    ];
+
+    const day = toAssameseDigits(date.getDate());
+    const month = assameseMonths[date.getMonth()];
+    const year = toAssameseDigits(date.getFullYear());
+
+    return `${day} ${month}, ${year}`;
+  }
+
+  const locale = lang === "hi" ? "hi-IN" : "en-IN";
+
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(date);
 }
+
+
+function formatWeekday(date) {
+  if (languageSelect.value === "as") {
+    const assameseDays = [
+      "দেওবাৰ",
+      "সোমবাৰ",
+      "মঙলবাৰ",
+      "বুধবাৰ",
+      "বৃহস্পতিবাৰ",
+      "শুকুৰবাৰ",
+      "শনিবাৰ"
+    ];
+
+    return assameseDays[date.getDay()];
+  }
+
+  const locale =
+    languageSelect.value === "hi" ? "hi-IN" : "en-IN";
+
+  return new Intl.DateTimeFormat(locale, {
+    weekday: "long"
+  }).format(date);
+}
+
 
 function getLanguage() {
   return translations[languageSelect.value] || translations.en;
 }
 
+
+// ==========================================
 // LANGUAGE SYSTEM
+// ==========================================
 
 function changeLanguage() {
   const lang = getLanguage();
@@ -269,7 +340,10 @@ function changeLanguage() {
 
 languageSelect.addEventListener("change", changeLanguage);
 
+
+// ==========================================
 // CALCULATOR
+// ==========================================
 
 function calculateBooking() {
   const lang = getLanguage();
@@ -323,7 +397,10 @@ function calculateBooking() {
   displayResult(currentResult);
 }
 
+
+// ==========================================
 // DISPLAY RESULTS
+// ==========================================
 
 function displayResult(result) {
   const lang = getLanguage();
@@ -340,15 +417,9 @@ function displayResult(result) {
     result.nextBookingDate
   );
 
-  weekdayElement.textContent =
-    new Intl.DateTimeFormat(
-      languageSelect.value === "as"
-        ? "as-IN"
-        : languageSelect.value === "hi"
-        ? "hi-IN"
-        : "en-IN",
-      { weekday: "long" }
-    ).format(result.nextBookingDate);
+  weekdayElement.textContent = formatWeekday(
+    result.nextBookingDate
+  );
 
   deliveryOutput.textContent = formatDate(
     result.deliveryDate
@@ -376,6 +447,7 @@ function displayResult(result) {
 
     countdownNumber.textContent = "0";
     countdownText.textContent = lang.daysRemaining;
+
   } else {
     statusTitle.textContent = lang.notEligible;
     statusDescription.textContent = lang.notEligibleDesc;
@@ -387,7 +459,10 @@ function displayResult(result) {
   resultSection.hidden = false;
 }
 
+
+// ==========================================
 // RESET
+// ==========================================
 
 function resetCalculator() {
   bookingInput.value = "";
@@ -399,7 +474,10 @@ function resetCalculator() {
   currentResult = null;
 }
 
+
+// ==========================================
 // COPY RESULT
+// ==========================================
 
 function getResultText() {
   const lang = getLanguage();
@@ -433,6 +511,7 @@ function getResultText() {
   ].join("\n");
 }
 
+
 async function copyResult() {
   const lang = getLanguage();
 
@@ -443,6 +522,7 @@ async function copyResult() {
 
   try {
     await navigator.clipboard.writeText(getResultText());
+
     copyBtn.textContent = lang.copied;
 
     setTimeout(() => {
@@ -454,7 +534,10 @@ async function copyResult() {
   }
 }
 
+
+// ==========================================
 // SHARE RESULT
+// ==========================================
 
 async function shareResult() {
   const lang = getLanguage();
@@ -469,37 +552,50 @@ async function shareResult() {
     text: getResultText()
   };
 
-  if (navigator.share && navigator.canShare &&
-      navigator.canShare(shareData)) {
+  if (
+    navigator.share &&
+    navigator.canShare &&
+    navigator.canShare(shareData)
+  ) {
     try {
       await navigator.share(shareData);
+
     } catch (error) {
       if (error.name !== "AbortError") {
         errorMessage.textContent = lang.shareError;
       }
     }
+
   } else {
     try {
       await navigator.clipboard.writeText(getResultText());
+
       copyBtn.textContent = lang.copied;
 
       setTimeout(() => {
         copyBtn.textContent = lang.copy;
       }, 2000);
+
     } catch (error) {
       errorMessage.textContent = lang.shareError;
     }
   }
 }
 
+
+// ==========================================
 // EVENT LISTENERS
+// ==========================================
 
 calculateBtn.addEventListener("click", calculateBooking);
 resetBtn.addEventListener("click", resetCalculator);
 copyBtn.addEventListener("click", copyResult);
 shareBtn.addEventListener("click", shareResult);
 
+
+// ==========================================
 // ENTER KEY SUPPORT
+// ==========================================
 
 deliveryInput.addEventListener("keydown", event => {
   if (event.key === "Enter") {
@@ -513,6 +609,9 @@ bookingInput.addEventListener("keydown", event => {
   }
 });
 
+
+// ==========================================
 // INITIAL LANGUAGE
+// ==========================================
 
 changeLanguage();
