@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#126b52">
+  <meta name="description" content="Calculate your next eligible LPG gas cylinder booking date based on the actual delivery date.">
+  <meta name="author" content="Bidyut Kalita">
+  <title>Gas Cylinder Booking Date Calculator | bidyutscreations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">🔥</div>
+      <div>
+        <h1 data-i18n="title">Gas Booking Calculator</h1>
+        <p data-i18n="subtitle">Your next LPG booking date, made easy.</p>
+      </div>
+    </div>
+
+    <select id="language" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="as">অসমীয়া</option>
+    </select>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <div class="intro-icon">📅</div>
+      <h2 data-i18n="heading">When can you book your next cylinder?</h2>
+      <p data-i18n="description">
+        Enter your actual cylinder delivery date to calculate your next eligible booking date.
+      </p>
+    </section>
+
+    <section class="calculator card">
+
+      <div class="field">
+        <label for="bookingDate" data-i18n="bookingLabel">
+          Previous booking date (Optional)
+        </label>
+        <input type="date" id="bookingDate">
+      </div>
+
+      <div class="field">
+        <label for="deliveryDate" data-i18n="deliveryLabel">
+          Actual cylinder delivery date *
+        </label>
+        <input type="date" id="deliveryDate" required>
+        <small data-i18n="deliveryHint">
+          Select the date when you actually received the cylinder.
+        </small>
+      </div>
+
+      <div class="rule">
+        <span>ℹ️</span>
+        <p data-i18n="rule">
+          You can book your next cylinder after 25 days from the actual delivery date.
+        </p>
+      </div>
+
+      <button id="calculateBtn" class="primary-btn" data-i18n="calculate">
+        Calculate Next Booking Date
+      </button>
+
+      <button id="resetBtn" class="secondary-btn" data-i18n="reset">
+        Reset
+      </button>
+
+      <p id="errorMessage" class="error" role="alert"></p>
+    </section>
+
+    <section id="resultSection" class="result-section card" hidden>
+
+      <div class="result-heading">
+        <span>📆</span>
+        <h2 data-i18n="resultTitle">Your Next Booking Date</h2>
+      </div>
+
+      <div class="date-result">
+        <p data-i18n="eligibleDate">You can book from</p>
+        <h2 id="nextDate">--</h2>
+        <span id="weekday"></span>
+      </div>
+
+      <div id="statusBox" class="status-box">
+        <h3 id="statusTitle"></h3>
+        <p id="statusDescription"></p>
+      </div>
+
+      <div class="countdown">
+        <span id="countdownNumber">0</span>
+        <p id="countdownText" data-i18n="daysRemaining">
+          Days remaining until next booking
+        </p>
+      </div>
+
+      <div class="details">
+        <div>
+          <span data-i18n="deliveryResult">Delivery date</span>
+          <strong id="deliveryOutput">--</strong>
+        </div>
+
+        <div>
+          <span data-i18n="waitingPeriod">Waiting period</span>
+          <strong data-i18n="periodValue">After 25 days</strong>
+        </div>
+
+        <div id="bookingRow" hidden>
+          <span data-i18n="previousBooking">Previous booking</span>
+          <strong id="bookingOutput">--</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="copyBtn" class="primary-btn" data-i18n="copy">
+          Copy Result
+        </button>
+
+        <button id="shareBtn" class="secondary-btn" data-i18n="share">
+          Share Result
+        </button>
+      </div>
+
+      <p class="disclaimer" data-i18n="disclaimer">
+        This calculator provides an estimated date based on the selected waiting period. Actual booking eligibility may depend on your LPG distributor's applicable rules.
+      </p>
+
+    </section>
+
+    <section class="instructions card">
+      <h3 data-i18n="howTitle">How does it work?</h3>
+
+      <ol>
+        <li data-i18n="step1">Enter your actual cylinder delivery date.</li>
+        <li data-i18n="step2">Click Calculate Next Booking Date.</li>
+        <li data-i18n="step3">See your next eligible booking date and countdown.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Created by <strong>Bidyut Kalita</strong></p>
+    <p>Part of <strong>bidyutscreations</strong></p>
+    <p>© 2026 Bidyut Kalita | bidyutscreations. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
