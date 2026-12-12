@@ -523,3 +523,95 @@ footer strong {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* OFFICIAL SOURCES SECTION */
+
+.sources {
+  margin-bottom: 30px;
+}
+
+.sources h3 {
+  color: var(--primary-dark);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.sources-intro {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.source-item {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.source-item h4 {
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.source-item p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.source-item a {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.source-item a:hover {
+  text-decoration: underline;
+}
+
+.example-box {
+  background: var(--primary-light);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.example-box h4 {
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+.example-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(18, 107, 82, 0.15);
+  font-size: 13px;
+}
+
+.example-row span {
+  color: var(--muted);
+}
+
+.example-row strong {
+  text-align: right;
+  color: var(--text);
+}
+
+.final-example {
+  border-bottom: none;
+  color: var(--primary-dark);
+}
+
+.final-example strong {
+  color: var(--success);
+}
+
+.source-disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 15px;
+}
