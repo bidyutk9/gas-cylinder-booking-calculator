@@ -334,7 +334,7 @@ function displayResult(result) {
     result.nextBookingDate
   );
 
-  const eligible = daysLeft >= 0;
+  const eligible = daysLeft <= 0;
 
   nextDateElement.textContent = formatDate(
     result.nextBookingDate
@@ -415,7 +415,7 @@ function getResultText() {
     currentResult.nextBookingDate
   );
 
-  const eligible = daysLeft >= 0;
+  const eligible = daysLeft <= 0;
 
   return [
     lang.resultText,
